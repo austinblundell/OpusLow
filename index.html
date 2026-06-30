@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMG-01 — 1989 Nintendo Game Boy 3D Viewer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="hud hud-top">
+      <h1>Nintendo<sup>®</sup> Game Boy<span class="tm">™</span></h1>
+      <p class="sub">DMG-01 · Original 1989 model</p>
+    </header>
+
+    <div id="loader" class="loader">
+      <div class="loader-dot"></div>
+      <div class="loader-dot"></div>
+      <div class="loader-dot"></div>
+      <p>Powering on…</p>
+    </div>
+
+    <footer class="hud hud-bottom">
+      <p class="hint">
+        <span class="key">Drag</span> to rotate
+        <span class="sep">·</span>
+        <span class="key">Scroll</span> to zoom
+        <span class="sep">·</span>
+        <span class="key">Right-drag</span> to pan
+      </p>
+    </footer>
+  </div>
+
+  <!-- Three.js (ES module via CDN import map) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
