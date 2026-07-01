@@ -3,35 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DMG-01 — 1989 Nintendo Game Boy 3D Viewer</title>
+  <title>Court Kings — 3D Basketball</title>
   <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <div id="app">
-    <header class="hud hud-top">
-      <h1>Nintendo<sup>®</sup> Game Boy<span class="tm">™</span></h1>
-      <p class="sub">DMG-01 · Original 1989 model</p>
-    </header>
-
-    <div id="loader" class="loader">
-      <div class="loader-dot"></div>
-      <div class="loader-dot"></div>
-      <div class="loader-dot"></div>
-      <p>Powering on…</p>
-    </div>
-
-    <footer class="hud hud-bottom">
-      <p class="hint">
-        <span class="key">Drag</span> to rotate
-        <span class="sep">·</span>
-        <span class="key">Scroll</span> to zoom
-        <span class="sep">·</span>
-        <span class="key">Right-drag</span> to pan
-      </p>
-    </footer>
-  </div>
-
-  <!-- Three.js (ES module via CDN import map) -->
   <script type="importmap">
   {
     "imports": {
@@ -40,6 +13,42 @@
     }
   }
   </script>
-  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div id="scoreboard">
+      <div class="sb-team">
+        <span class="sb-label">HOME</span>
+        <span id="score" class="sb-value">0</span>
+      </div>
+      <div class="sb-center">
+        <span id="shot-clock" class="sb-clock">24</span>
+        <span class="sb-sub">SHOT CLOCK</span>
+      </div>
+      <div class="sb-team">
+        <span class="sb-label">STREAK</span>
+        <span id="streak" class="sb-value">0</span>
+      </div>
+    </div>
+    <div id="power-wrap">
+      <div id="power-bar"><div id="power-fill"></div></div>
+      <span class="power-label">POWER</span>
+    </div>
+  </div>
+
+  <div id="message"></div>
+
+  <div id="controls-hint">
+    <strong>Controls</strong>
+    <div><kbd>Mouse</kbd> aim &nbsp; <kbd>Hold Click</kbd> charge &nbsp; <kbd>Release</kbd> shoot</div>
+    <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp; <kbd>R</kbd> reset ball &nbsp; <kbd>C</kbd> camera</div>
+  </div>
+
+  <div id="loading">Loading arena…</div>
+
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
